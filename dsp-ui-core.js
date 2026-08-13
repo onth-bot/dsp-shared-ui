@@ -1,5 +1,5 @@
 /* ============================================================
-   ONTH / DSP SHARED UI CORE  —  v2.1.0
+   ONTH / DSP SHARED UI CORE  —  v3.0.0
    ============================================================
    USAGE
    ─────
@@ -45,12 +45,18 @@
    Typography  .dsp-title  .dsp-subtitle  .dsp-muted
                .dsp-font  .dsp-font-display  .dsp-font-mono
    Badge       .dsp-badge
-   Button      .dsp-btn  .dsp-btn.primary/.danger/.success
-   Input       .dsp-input  .dsp-select  .dsp-textarea
+   Button      .dsp-btn  .dsp-btn.primary/.danger/.success/.ghost
+               .dsp-icon-btn  .dsp-btn-group
+   Input       .dsp-field  .dsp-label  .dsp-help
+               .dsp-input  .dsp-select  .dsp-textarea  .dsp-switch
    Chip        .dsp-chip  .dsp-chip.good/.warn/.bad
    Alert       .dsp-alert  .dsp-alert.good/.warning/.danger
-   Table       .dsp-table
-   Layout      .dsp-row  .dsp-stack  .dsp-grid-2
+   Tabs        .dsp-tabs  .dsp-tab
+   Stats       .dsp-stat  .dsp-stat-label  .dsp-stat-value
+   Empty       .dsp-empty  .dsp-empty-icon  .dsp-empty-title
+   Table       .dsp-table-wrap  .dsp-table
+   Layout      .dsp-toolbar  .dsp-spacer  .dsp-divider
+               .dsp-row  .dsp-stack  .dsp-grid-2/.dsp-grid-3
    Reveal      .dsp-reveal  → .dsp-reveal.visible
    Footer      .dsp-footer  .dsp-footer-logo
    Toast       (JS only — DSP_UI.toast)
@@ -58,9 +64,12 @@
    JS UTILITIES
    ────────────
    DSP_UI.injectTheme()          Inject CSS vars + all component classes
+   DSP_UI.configure(opts)        Override theme/profile before rendering
    DSP_UI.syncThemeColor()       Sync <meta name="theme-color"> to --bg
    DSP_UI.toast(msg, type)       Bottom-right toast (type: success/warning/danger)
    DSP_UI.createPanel(opts)      Build a fixed .dsp-panel (draggable optional)
+   DSP_UI.openModal(opts)        Accessible modal; returns { element, close }
+   DSP_UI.setBusy(btn, state)    Toggle loading state on a button
    DSP_UI.makeDraggable(box, h)  Make any element draggable by handle
    DSP_UI.scrollReveal(sel)      IntersectionObserver for .dsp-reveal elements
    DSP_UI.ring(score, size)      Build SVG score ring HTML string
@@ -79,7 +88,7 @@
   window.DSP_UI_CORE_LOADED = true;
 
   window.DSP_UI = window.DSP_UI || {};
-  DSP_UI.version = "2.1.0";
+  DSP_UI.version = "3.0.0";
 
   /* ══════════════════════════════════════════════════════════
      DSP PROFILE
@@ -159,6 +168,25 @@
     fontBody:        "'Barlow', system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
     fontDisplay:     "'Bebas Neue', Impact, sans-serif",
     fontMono:        "'Barlow', system-ui, sans-serif"
+  };
+
+  /**
+   * Configure the shared profile or visual tokens.
+   * Call before injectTheme(). When called afterwards, the stylesheet is
+   * rebuilt so existing components pick up the new values immediately.
+   * @param {{theme?: object, dsp?: object}} options
+   */
+  DSP_UI.configure = function (options) {
+    options = options || {};
+    if (options.theme) Object.assign(DSP_UI.theme, options.theme);
+    if (options.dsp) Object.assign(DSP_UI.dsp, options.dsp);
+
+    const current = document.getElementById("dsp-ui-core-theme");
+    if (current) {
+      current.remove();
+      DSP_UI.injectTheme();
+    }
+    return DSP_UI;
   };
 
   /* ══════════════════════════════════════════════════════════
@@ -320,9 +348,12 @@
 @keyframes dsp-shimmer     { 0% { transform:translateX(-100%); } 100% { transform:translateX(100%); } }
 @keyframes dsp-panelIn     { from { opacity:0; transform:translateY(-10px) scale(.98); } to { opacity:1; transform:translateY(0) scale(1); } }
 @keyframes dsp-liquidSheen { 0% { transform:translateX(-160%) rotate(12deg); } 100% { transform:translateX(160%) rotate(12deg); } }
+@keyframes dsp-spin        { to { transform:rotate(360deg); } }
 
 /* ── GLOBAL RESET (scoped) ──────────────────────────────────────────── */
 .dsp-reset, .dsp-reset * { box-sizing: border-box; }
+.dsp-reset button, .dsp-reset input, .dsp-reset select, .dsp-reset textarea { font: inherit; }
+.dsp-reset ::selection { background: rgba(var(--interactive-rgb),.28); color: var(--text); }
 
 /* ── TYPOGRAPHY ─────────────────────────────────────────────────────── */
 .dsp-font         { font-family: ${t.fontBody}; color: var(--text); font-synthesis: none; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
@@ -814,7 +845,29 @@
 .dsp-btn.primary:hover:not(:disabled) { background: color-mix(in srgb, var(--interactive) 34%, #20252c); border-color: color-mix(in srgb, var(--interactive) 82%, #eef1f4); }
 .dsp-btn.danger  { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-bd); }
 .dsp-btn.success { background: var(--success-bg); color: var(--success); border-color: var(--success-bd); }
+.dsp-btn.ghost   { background: transparent; border-color: transparent; box-shadow: none; }
+.dsp-btn.small   { min-height: 28px; padding: 5px 9px; font-size: 9px; }
 .dsp-btn:focus-visible { outline: none; box-shadow: var(--interactive-focus); }
+.dsp-btn[aria-busy="true"] { cursor: wait; }
+.dsp-spinner {
+  width: 14px; height: 14px; flex: 0 0 auto;
+  border: 2px solid currentColor; border-right-color: transparent;
+  border-radius: 50%; animation: dsp-spin .7s linear infinite;
+}
+.dsp-icon-btn {
+  display: inline-grid; place-items: center; width: 34px; height: 34px;
+  padding: 0; border-radius: var(--radius-md); border: 1px solid var(--border-main);
+  background: transparent; color: var(--text-muted); cursor: pointer;
+  transition: color .12s, background .12s, border-color .12s, transform .12s;
+}
+.dsp-icon-btn:hover { color: var(--text); background: var(--interactive-bg); border-color: var(--interactive-bd); }
+.dsp-icon-btn:active { transform: scale(.96); }
+.dsp-icon-btn:focus-visible { outline: none; box-shadow: var(--interactive-focus); }
+.dsp-icon-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.dsp-btn-group { display: inline-flex; align-items: center; }
+.dsp-btn-group > * { border-radius: 0; margin-left: -1px; }
+.dsp-btn-group > *:first-child { border-radius: var(--radius-md) 0 0 var(--radius-md); margin-left: 0; }
+.dsp-btn-group > *:last-child { border-radius: 0 var(--radius-md) var(--radius-md) 0; }
 
 /* ── FORM INPUTS ────────────────────────────────────────────────────── */
 .dsp-input,
@@ -843,6 +896,30 @@
   background: #11151a;
   box-shadow: var(--interactive-focus);
 }
+.dsp-field { display: grid; gap: 6px; min-width: 0; }
+.dsp-label {
+  color: var(--text-soft); font-family: ${t.fontMono}; font-size: 10px;
+  font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+}
+.dsp-label .required { color: var(--danger); }
+.dsp-help { color: var(--text-muted); font-size: 11px; line-height: 1.45; }
+.dsp-input[aria-invalid="true"], .dsp-select[aria-invalid="true"], .dsp-textarea[aria-invalid="true"] {
+  border-color: var(--danger); box-shadow: 0 0 0 3px rgba(var(--danger-rgb),.14);
+}
+.dsp-switch { display: inline-flex; align-items: center; gap: 9px; color: var(--text-soft); font-size: 12px; cursor: pointer; }
+.dsp-switch input { position: absolute; opacity: 0; pointer-events: none; }
+.dsp-switch-track {
+  position: relative; width: 38px; height: 22px; flex: 0 0 auto;
+  background: #202832; border: 1px solid var(--border-strong); border-radius: 999px;
+  transition: background .16s, border-color .16s, box-shadow .16s;
+}
+.dsp-switch-track::after {
+  content: ''; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px;
+  border-radius: 50%; background: var(--text-muted); transition: transform .16s, background .16s;
+}
+.dsp-switch input:checked + .dsp-switch-track { background: rgba(var(--interactive-rgb),.28); border-color: var(--interactive); }
+.dsp-switch input:checked + .dsp-switch-track::after { transform: translateX(16px); background: #fff; }
+.dsp-switch input:focus-visible + .dsp-switch-track { box-shadow: var(--interactive-focus); }
 
 /* ── CHIP (status pill) ─────────────────────────────────────────────── */
 .dsp-chip {
@@ -855,7 +932,49 @@
 .dsp-chip.warn { color: var(--warning); background: var(--warning-bg); border-color: var(--warning-bd); }
 .dsp-chip.bad  { color: var(--danger);  background: var(--danger-bg);  border-color: var(--danger-bd); }
 
+/* ── TABS ───────────────────────────────────────────────────────────── */
+.dsp-tabs {
+  display: flex; align-items: center; gap: 4px; padding: 4px;
+  background: rgba(7,11,16,.62); border: 1px solid var(--border-main);
+  border-radius: calc(var(--radius-md) + 2px); overflow-x: auto;
+  scrollbar-width: none;
+}
+.dsp-tabs::-webkit-scrollbar { display: none; }
+.dsp-tab {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 32px; padding: 6px 12px; flex: 0 0 auto;
+  border: 1px solid transparent; border-radius: var(--radius-md);
+  background: transparent; color: var(--text-muted); cursor: pointer;
+  font-family: ${t.fontMono}; font-size: 10px; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase;
+}
+.dsp-tab:hover { color: var(--text); background: rgba(255,255,255,.035); }
+.dsp-tab[aria-selected="true"], .dsp-tab.active {
+  color: #fff; background: var(--interactive-soft); border-color: var(--interactive-bd);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.05);
+}
+.dsp-tab:focus-visible { outline: none; box-shadow: var(--interactive-focus); }
+
+/* ── STATS / EMPTY STATE ────────────────────────────────────────────── */
+.dsp-stat { min-width: 0; padding: 14px; border-left: 2px solid var(--interactive); }
+.dsp-stat-label {
+  color: var(--text-muted); font-family: ${t.fontMono}; font-size: 9px;
+  letter-spacing: .14em; text-transform: uppercase;
+}
+.dsp-stat-value { margin-top: 3px; color: var(--text); font-family: ${t.fontDisplay}; font-size: 32px; line-height: 1; letter-spacing: .03em; }
+.dsp-stat-detail { margin-top: 4px; color: var(--text-muted); font-size: 11px; }
+.dsp-empty { display: grid; justify-items: center; gap: 8px; padding: 36px 20px; text-align: center; color: var(--text-muted); }
+.dsp-empty-icon {
+  display: grid; place-items: center; width: 42px; height: 42px; margin-bottom: 2px;
+  border-radius: 50%; color: var(--interactive); background: var(--interactive-bg);
+  border: 1px solid var(--interactive-bd);
+}
+.dsp-empty-icon svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.dsp-empty-title { color: var(--text); font-family: ${t.fontDisplay}; font-size: 19px; letter-spacing: .05em; }
+.dsp-empty-copy { max-width: 340px; font-size: 12px; line-height: 1.55; }
+
 /* ── TABLE ──────────────────────────────────────────────────────────── */
+.dsp-table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--border-main); border-radius: var(--radius-md); }
 .dsp-table {
   width: 100%; border-collapse: collapse;
   background: #12151a;
@@ -864,6 +983,7 @@
   overflow: hidden;
   font-family: ${t.fontBody};
 }
+.dsp-table-wrap .dsp-table { border: 0; border-radius: 0; }
 .dsp-table th,
 .dsp-table td {
   padding: 9px 11px;
@@ -879,10 +999,31 @@
 .dsp-table tr:last-child td { border-bottom: none; }
 .dsp-table tbody tr:hover   { background: var(--interactive-bg); }
 
+/* ── MODAL ──────────────────────────────────────────────────────────── */
+.dsp-modal-backdrop {
+  position: fixed; inset: 0; z-index: 1000000; display: grid; place-items: center;
+  padding: 20px; background: rgba(2,5,9,.76); backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px); animation: dsp-fadeUp .16s ease both;
+}
+.dsp-modal {
+  width: min(520px, 100%); max-height: min(720px, calc(100vh - 40px)); overflow: auto;
+  border-radius: var(--radius-lg); background: var(--surface); border: 1px solid var(--border-strong);
+  box-shadow: 0 28px 80px rgba(0,0,0,.56); color: var(--text);
+}
+.dsp-modal-header, .dsp-modal-footer { display: flex; align-items: center; gap: 12px; padding: 14px 16px; }
+.dsp-modal-header { border-bottom: 1px solid var(--border-main); }
+.dsp-modal-title { flex: 1; margin: 0; font-family: ${t.fontDisplay}; font-size: 21px; letter-spacing: .05em; }
+.dsp-modal-body { padding: 18px 16px; color: var(--text-soft); font-size: 13px; line-height: 1.55; }
+.dsp-modal-footer { justify-content: flex-end; border-top: 1px solid var(--border-main); }
+
 /* ── LAYOUT HELPERS ─────────────────────────────────────────────────── */
+.dsp-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.dsp-spacer { flex: 1 1 auto; }
+.dsp-divider { width: 100%; height: 1px; background: var(--border-main); border: 0; margin: 4px 0; }
 .dsp-row    { display: flex; align-items: center; gap: 10px; }
 .dsp-stack  { display: flex; flex-direction: column; gap: 10px; }
 .dsp-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.dsp-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 
 /* ── SCROLL REVEAL ──────────────────────────────────────────────────── */
 .dsp-reveal {
@@ -892,9 +1033,13 @@
 .dsp-reveal.visible { opacity: 1; transform: none; }
 
 /* ── TOAST ──────────────────────────────────────────────────────────── */
+.dsp-toast-region {
+  position: fixed; right: 16px; bottom: 16px; z-index: 999999;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
+  width: min(360px, calc(100vw - 32px)); pointer-events: none;
+}
 .dsp-toast {
-  position: fixed; right: 16px; bottom: 16px;
-  z-index: 999999; max-width: 360px;
+  width: 100%; max-width: 360px;
   background:
     linear-gradient(145deg, rgba(255,255,255,.028), transparent 44%),
     var(--panel);
@@ -908,6 +1053,7 @@
   animation: dsp-fadeUp .25s ease both;
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
+  pointer-events: auto;
 }
 .dsp-toast.success { border-left-color: var(--success); }
 .dsp-toast.warning { border-left-color: var(--warning); }
@@ -936,10 +1082,14 @@
 
 /* ── RESPONSIVE GRID COLLAPSE ───────────────────────────────────────── */
 @media (max-width: 560px) {
-  .dsp-grid-2 { grid-template-columns: 1fr; }
+  .dsp-grid-2, .dsp-grid-3 { grid-template-columns: 1fr; }
   .dsp-panel  { padding: 12px; }
   .dsp-title  { font-size: 21px; }
-  .dsp-btn    { width: 100%; }
+  .dsp-toolbar > .dsp-btn { flex: 1 1 auto; }
+  .dsp-panel-fixed { left: 10px !important; right: 10px !important; bottom: 10px; width: auto !important; max-width: none !important; }
+  .dsp-modal-backdrop { padding: 10px; align-items: end; }
+  .dsp-modal { width: 100%; max-height: calc(100vh - 20px); }
+  .dsp-toast-region { right: 10px; bottom: 10px; width: calc(100vw - 20px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -950,6 +1100,8 @@
   .dsp-hero-sub,
   .dsp-hero-meta,
   .dsp-panel-fixed,
+  .dsp-modal-backdrop,
+  .dsp-spinner,
   .dsp-toast { animation: none !important; transition: none !important; }
   .dsp-status-dot.running,
   .dsp-progress-fill.active::after { animation: none !important; }
@@ -1077,16 +1229,131 @@
    * @param {number} ms    Duration (default 3500)
    */
   DSP_UI.toast = function (msg, type, ms) {
-    const old = document.querySelector(".dsp-toast");
-    if (old) old.remove();
+    DSP_UI.injectTheme();
+
+    let region = document.querySelector(".dsp-toast-region");
+    if (!region) {
+      region = document.createElement("div");
+      region.className = "dsp-toast-region dsp-reset";
+      region.setAttribute("aria-live", type === "danger" ? "assertive" : "polite");
+      region.setAttribute("aria-label", "Notifications");
+      document.body.appendChild(region);
+    }
 
     const el = document.createElement("div");
     el.className = "dsp-toast " + (type || "");
+    el.setAttribute("role", type === "danger" ? "alert" : "status");
     el.textContent = msg;
-    document.body.appendChild(el);
+    region.appendChild(el);
 
-    setTimeout(() => el.remove(), ms || 3500);
+    setTimeout(() => {
+      el.remove();
+      if (!region.children.length) region.remove();
+    }, ms == null ? 3500 : ms);
     return el;
+  };
+
+  /* ── BUSY BUTTON ──────────────────────────────────────────────────── */
+  /** Toggle a non-destructive loading state on a button. */
+  DSP_UI.setBusy = function (button, state) {
+    if (!button) return;
+    if (state) {
+      if (button.getAttribute("aria-busy") === "true") return;
+      button._dspWasDisabled = button.disabled;
+      button.disabled = true;
+      button.setAttribute("aria-busy", "true");
+      const spinner = document.createElement("span");
+      spinner.className = "dsp-spinner";
+      spinner.setAttribute("aria-hidden", "true");
+      button.prepend(spinner);
+    } else {
+      button.querySelector(":scope > .dsp-spinner")?.remove();
+      button.disabled = Boolean(button._dspWasDisabled);
+      button.removeAttribute("aria-busy");
+      delete button._dspWasDisabled;
+    }
+  };
+
+  /* ── ACCESSIBLE MODAL ─────────────────────────────────────────────── */
+  /**
+   * Open an accessible modal.
+   * @param {{title?: string, body?: string|Node, footer?: string|Node,
+   *   width?: string, closeLabel?: string, closeOnBackdrop?: boolean,
+   *   onClose?: Function}} opts
+   * @returns {{element: HTMLElement, close: Function}}
+   */
+  DSP_UI.openModal = function (opts) {
+    opts = opts || {};
+    DSP_UI.injectTheme();
+
+    const previouslyFocused = document.activeElement;
+    const backdrop = document.createElement("div");
+    backdrop.className = "dsp-modal-backdrop dsp-reset dsp-font";
+    const modal = document.createElement("section");
+    modal.className = "dsp-modal";
+    modal.setAttribute("role", "dialog");
+    modal.setAttribute("aria-modal", "true");
+    modal.tabIndex = -1;
+    if (opts.width) modal.style.width = opts.width;
+
+    const header = document.createElement("header");
+    header.className = "dsp-modal-header";
+    const title = document.createElement("h2");
+    title.className = "dsp-modal-title";
+    title.id = "dsp-modal-title-" + Date.now();
+    title.textContent = opts.title || "Details";
+    modal.setAttribute("aria-labelledby", title.id);
+    const closeButton = document.createElement("button");
+    closeButton.className = "dsp-icon-btn";
+    closeButton.type = "button";
+    closeButton.setAttribute("aria-label", opts.closeLabel || "Close dialog");
+    closeButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    header.append(title, closeButton);
+
+    const body = document.createElement("div");
+    body.className = "dsp-modal-body";
+    if (opts.body instanceof Node) body.appendChild(opts.body);
+    else body.innerHTML = opts.body || "";
+
+    modal.append(header, body);
+    if (opts.footer != null) {
+      const footer = document.createElement("footer");
+      footer.className = "dsp-modal-footer";
+      if (opts.footer instanceof Node) footer.appendChild(opts.footer);
+      else footer.innerHTML = opts.footer;
+      modal.appendChild(footer);
+    }
+    backdrop.appendChild(modal);
+    document.body.appendChild(backdrop);
+
+    const focusableSelector = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+    let closed = false;
+    const close = function () {
+      if (closed) return;
+      closed = true;
+      document.removeEventListener("keydown", onKeydown);
+      backdrop.remove();
+      if (previouslyFocused && previouslyFocused.focus) previouslyFocused.focus();
+      if (typeof opts.onClose === "function") opts.onClose();
+    };
+    const onKeydown = function (event) {
+      if (event.key === "Escape") { event.preventDefault(); close(); return; }
+      if (event.key !== "Tab") return;
+      const focusable = Array.from(modal.querySelectorAll(focusableSelector));
+      if (!focusable.length) { event.preventDefault(); modal.focus(); return; }
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    };
+
+    closeButton.addEventListener("click", close);
+    backdrop.addEventListener("mousedown", function (event) {
+      if (event.target === backdrop && opts.closeOnBackdrop !== false) close();
+    });
+    document.addEventListener("keydown", onKeydown);
+    requestAnimationFrame(() => closeButton.focus());
+    return { element: backdrop, close: close };
   };
 
   /* ── DRAGGABLE ─────────────────────────────────────────────────────── */

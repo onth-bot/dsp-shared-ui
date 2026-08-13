@@ -3,109 +3,162 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DSP Shared UI Preview</title>
+    <meta name="theme-color" content="#090d12">
+    <title>DSP UI · Component Preview</title>
     <script src="./dsp-ui-core.js"></script>
+    <script>DSP_UI.injectTheme();</script>
     <style>
       body { margin: 0; }
-      .preview-shell { width: min(1180px, calc(100% - 32px)); margin: 0 auto; padding: 40px 0 72px; }
-      .preview-hero { min-height: 330px; padding: 48px 24px; }
-      .preview-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-      .preview-wide { grid-column: span 2; }
-      .preview-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+      .preview-nav { position: sticky; top: 0; z-index: 20; padding: 10px 16px; background: rgba(9,13,18,.86); border-bottom: 1px solid var(--border-main); backdrop-filter: blur(18px); }
+      .preview-nav-inner, .preview-shell { width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
+      .preview-brand { font-family: var(--font-display); font-size: 20px; letter-spacing: .06em; color: var(--text); }
+      .preview-brand span { color: var(--interactive); }
+      .preview-hero { min-height: 360px; padding: 54px 24px; }
+      .preview-shell { padding: 8px 0 72px; }
+      .preview-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; }
+      .span-3 { grid-column: span 3; } .span-4 { grid-column: span 4; } .span-5 { grid-column: span 5; }
+      .span-7 { grid-column: span 7; } .span-8 { grid-column: span 8; } .span-12 { grid-column: 1 / -1; }
       .preview-form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-      .preview-form .dsp-textarea { grid-column: 1 / -1; min-height: 88px; resize: vertical; }
-      @media (max-width: 760px) {
-        .preview-grid { grid-template-columns: 1fr; }
-        .preview-wide { grid-column: auto; }
+      .preview-form .wide { grid-column: 1 / -1; }
+      .preview-ring-row { display: flex; align-items: center; gap: 18px; }
+      .preview-table-name { font-weight: 700; color: var(--text); }
+      @media (max-width: 820px) { .span-3, .span-4, .span-5, .span-7, .span-8 { grid-column: span 6; } }
+      @media (max-width: 600px) {
+        .preview-nav-inner, .preview-shell { width: min(100% - 20px, 1120px); }
+        .preview-hero { min-height: 330px; padding: 44px 18px; }
+        .span-3, .span-4, .span-5, .span-7, .span-8 { grid-column: 1 / -1; }
         .preview-form { grid-template-columns: 1fr; }
+        .preview-form .wide { grid-column: auto; }
       }
     </style>
   </head>
   <body class="dsp-page-bg dsp-font dsp-reset">
+    <nav class="preview-nav" aria-label="Preview toolbar">
+      <div class="preview-nav-inner dsp-toolbar">
+        <div class="preview-brand">DSP <span>UI</span></div>
+        <span class="dsp-badge">v3.0</span>
+        <span class="dsp-spacer"></span>
+        <button class="dsp-btn small ghost" id="toast-demo" type="button">Test notification</button>
+        <a class="dsp-btn small primary" href="#components">Components</a>
+      </div>
+    </nav>
+
     <header class="dsp-hero preview-hero">
-      <span class="dsp-hero-badge">ONTH · Shared interface</span>
-      <h1 class="dsp-hero-title">DSP PERFORMANCE <span class="dsp-hero-title-accent">HUB</span></h1>
-      <p class="dsp-hero-sub">One visual system for the website, internal tools, and Tampermonkey workflows.</p>
-      <p class="dsp-hero-meta">Component preview · v2.1.0</p>
+      <span class="dsp-hero-badge"><span class="dsp-status-dot ready"></span> Universal Tampermonkey system</span>
+      <h1 class="dsp-hero-title">ONE CLEAN UI <span class="dsp-hero-title-accent">EVERYWHERE</span></h1>
+      <p class="dsp-hero-sub">A professional, accessible component foundation for ONTH tools—from quick floating panels to full operations dashboards.</p>
+      <p class="dsp-hero-meta">Consistent · Responsive · Backward compatible</p>
     </header>
 
-    <main class="preview-shell">
+    <main class="preview-shell" id="components">
       <div class="dsp-section-header">
-        <span class="dsp-section-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M4 19V9m8 10V5m8 14v-7"/></svg>
-        </span>
-        <div class="dsp-section-title-wrap">
-          <div class="dsp-section-eyebrow">Performance</div>
-          <h2 class="dsp-section-title">Weekly overview</h2>
-        </div>
+        <span class="dsp-section-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V9m8 10V5m8 14v-7"/></svg></span>
+        <div class="dsp-section-title-wrap"><div class="dsp-section-eyebrow">Operations pulse</div><h2 class="dsp-section-title">Today at a glance</h2></div>
         <span class="dsp-section-line"></span>
       </div>
 
-      <section class="preview-grid">
-        <article class="dsp-record-item">
-          <div class="dsp-record-label">Team overall</div>
-          <div class="dsp-record-val">96.8</div>
-          <div class="dsp-record-name">Brianna Marie Witrado</div>
-          <div class="dsp-record-date">Week of Aug 2, 2026</div>
-        </article>
-        <article class="dsp-record-item">
-          <div class="dsp-record-label">Coaching complete</div>
-          <div class="dsp-record-val">14</div>
-          <div class="dsp-record-name">4 remaining</div>
-          <div class="dsp-record-date">Updated just now</div>
-        </article>
-        <article class="dsp-card">
-          <div class="dsp-card-title">Current status</div>
-          <div class="dsp-stack">
-            <span class="dsp-chip good">Ready</span>
-            <span class="dsp-chip warn">Needs review</span>
-            <span class="dsp-chip bad">Action required</span>
+      <section class="preview-grid" aria-label="Summary metrics">
+        <article class="dsp-card dsp-stat span-3"><div class="dsp-stat-label">Routes active</div><div class="dsp-stat-value">42</div><div class="dsp-stat-detail"><span class="dsp-chip good">On plan</span></div></article>
+        <article class="dsp-card dsp-stat span-3"><div class="dsp-stat-label">Team score</div><div class="dsp-stat-value">96.8</div><div class="dsp-stat-detail">+1.4 from last week</div></article>
+        <article class="dsp-card dsp-stat span-3"><div class="dsp-stat-label">Coaching due</div><div class="dsp-stat-value">4</div><div class="dsp-stat-detail"><span class="dsp-chip warn">Review</span></div></article>
+        <article class="dsp-card dsp-stat span-3"><div class="dsp-stat-label">Exceptions</div><div class="dsp-stat-value">2</div><div class="dsp-stat-detail"><span class="dsp-chip bad">Action needed</span></div></article>
+      </section>
+
+      <div class="dsp-section-header">
+        <span class="dsp-section-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
+        <div class="dsp-section-title-wrap"><div class="dsp-section-eyebrow">Component kit</div><h2 class="dsp-section-title">Built for real workflows</h2></div>
+        <span class="dsp-section-line"></span>
+      </div>
+
+      <div class="dsp-tabs" role="tablist" aria-label="Dashboard view">
+        <button class="dsp-tab active" role="tab" aria-selected="true">Overview</button>
+        <button class="dsp-tab" role="tab" aria-selected="false">Drivers</button>
+        <button class="dsp-tab" role="tab" aria-selected="false">Exceptions</button>
+        <button class="dsp-tab" role="tab" aria-selected="false">Activity</button>
+      </div>
+
+      <section class="preview-grid" style="margin-top:14px">
+        <article class="dsp-panel span-7">
+          <div class="dsp-toolbar">
+            <div><h3 class="dsp-title">Driver roster</h3><div class="dsp-muted">LIVE PERFORMANCE SNAPSHOT</div></div>
+            <span class="dsp-spacer"></span>
+            <button class="dsp-btn" type="button">Export</button>
+            <button class="dsp-btn primary" id="refresh-demo" type="button">Refresh</button>
+          </div>
+          <hr class="dsp-divider" style="margin:14px 0">
+          <div class="dsp-table-wrap">
+            <table class="dsp-table">
+              <thead><tr><th>Driver</th><th>Route</th><th>Score</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td class="preview-table-name">Jordan Lee</td><td>FRE-118</td><td>99.2</td><td><span class="dsp-chip good">Ready</span></td></tr>
+                <tr><td class="preview-table-name">Morgan Diaz</td><td>FRE-204</td><td>97.6</td><td><span class="dsp-chip good">Ready</span></td></tr>
+                <tr><td class="preview-table-name">Casey Reed</td><td>FRE-091</td><td>91.8</td><td><span class="dsp-chip warn">Review</span></td></tr>
+              </tbody>
+            </table>
           </div>
         </article>
 
-        <article class="dsp-card preview-wide">
-          <div class="dsp-card-title">Driver metrics</div>
-          <div class="dsp-metric-list">
-            <div class="dsp-metric-row"><span class="dsp-metric-name">Overall<span class="sub">Scorecard</span></span><strong class="dsp-metric-chip green">99.2</strong></div>
-            <div class="dsp-metric-row"><span class="dsp-metric-name">Photo on Delivery<span class="sub">POD</span></span><strong class="dsp-metric-chip amber">99.4%</strong></div>
-            <div class="dsp-metric-row"><span class="dsp-metric-name">Customer Delivery Feedback<span class="sub">CDF</span></span><strong class="dsp-metric-chip red">2</strong></div>
+        <article class="dsp-panel span-5">
+          <div class="dsp-card-title">Quality score</div>
+          <div class="preview-ring-row">
+            <div id="score-ring"></div>
+            <div class="dsp-stack" style="flex:1">
+              <div class="dsp-metric-row"><span class="dsp-metric-name">POD quality</span><strong class="dsp-metric-chip green">99.4%</strong></div>
+              <div class="dsp-metric-row"><span class="dsp-metric-name">CDF</span><strong class="dsp-metric-chip amber">2</strong></div>
+            </div>
           </div>
+          <div class="dsp-progress-track" style="margin-top:18px"><div class="dsp-progress-fill active" style="width:82%"></div></div>
+          <div class="dsp-help" style="margin-top:7px">34 of 42 routes complete</div>
         </article>
 
-        <article class="dsp-panel">
-          <h2 class="dsp-title">Controls</h2>
-          <p class="dsp-muted">Keyboard and hover states</p>
-          <div class="preview-actions">
-            <button class="dsp-btn primary" type="button">Refresh now</button>
-            <button class="dsp-btn" type="button">View team</button>
-          </div>
+        <article class="dsp-panel span-7">
+          <div class="dsp-card-title">Coaching note</div>
+          <form class="preview-form" id="note-form">
+            <label class="dsp-field"><span class="dsp-label">Driver <span class="required">*</span></span><input class="dsp-input" required placeholder="Search by name"><span class="dsp-help">Select an active driver.</span></label>
+            <label class="dsp-field"><span class="dsp-label">Outcome</span><select class="dsp-select"><option>Coaching complete</option><option>Follow-up needed</option><option>Escalated</option></select></label>
+            <label class="dsp-field wide"><span class="dsp-label">Notes</span><textarea class="dsp-textarea" rows="4" placeholder="Add concise coaching notes"></textarea></label>
+            <label class="dsp-switch wide"><input type="checkbox" checked><span class="dsp-switch-track" aria-hidden="true"></span>Include in weekly summary</label>
+            <div class="dsp-toolbar wide"><span class="dsp-spacer"></span><button class="dsp-btn" type="reset">Clear</button><button class="dsp-btn primary" type="submit">Save note</button></div>
+          </form>
         </article>
 
-        <article class="dsp-panel preview-wide">
-          <div class="dsp-card-title">Coaching notes</div>
-          <div class="preview-form">
-            <input class="dsp-input" placeholder="Driver name" aria-label="Driver name">
-            <select class="dsp-select" aria-label="Status"><option>Not started</option><option>In progress</option><option>Complete</option></select>
-            <textarea class="dsp-textarea" placeholder="Add coaching notes" aria-label="Coaching notes"></textarea>
-          </div>
+        <article class="dsp-card span-5">
+          <div class="dsp-card-title">System state</div>
+          <div class="dsp-alert good">Amazon data connection is healthy.</div>
+          <div class="dsp-alert warning">Two route records need review.</div>
+          <div class="dsp-alert">One import could not be matched.</div>
+          <button class="dsp-btn ghost" id="modal-demo" type="button" style="margin-top:12px">Open details</button>
         </article>
 
-        <article class="dsp-card">
-          <div class="dsp-card-title">System messages</div>
-          <div class="dsp-alert good">Authenticated sheet connected.</div>
-          <div class="dsp-alert warning">Two assignments need review.</div>
-          <div class="dsp-alert">A required source is unavailable.</div>
+        <article class="dsp-card span-12">
+          <div class="dsp-empty">
+            <div class="dsp-empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16v12H4zM8 4h8M8 12h8"/></svg></div>
+            <div class="dsp-empty-title">NO OPEN EXCEPTIONS</div>
+            <div class="dsp-empty-copy">When a route needs attention, it will appear here with the next action and supporting details.</div>
+          </div>
         </article>
       </section>
     </main>
 
-    <footer class="dsp-footer">
-      <div class="dsp-footer-logo">ON THE <span>LEVEL</span> LOGISTICS</div>
-      <div class="dsp-footer-internal">ONTH INTERNAL USE ONLY</div>
-    </footer>
+    <footer class="dsp-footer"><div class="dsp-footer-logo">ON THE <span>LEVEL</span> LOGISTICS</div><div>Shared interface system · Tampermonkey ready</div><div class="dsp-footer-internal">ONTH INTERNAL USE ONLY</div></footer>
 
     <script>
-      DSP_UI.injectTheme();
+      document.getElementById('score-ring').innerHTML = DSP_UI.ring({ score: 96.8, size: 112, label: 'Team score' });
+      document.getElementById('toast-demo').addEventListener('click', () => DSP_UI.toast('All systems are ready.', 'success'));
+      document.getElementById('refresh-demo').addEventListener('click', event => {
+        const button = event.currentTarget;
+        DSP_UI.setBusy(button, true);
+        setTimeout(() => { DSP_UI.setBusy(button, false); DSP_UI.toast('Performance data refreshed.', 'success'); }, 800);
+      });
+      document.getElementById('note-form').addEventListener('submit', event => { event.preventDefault(); DSP_UI.toast('Coaching note saved.', 'success'); });
+      document.getElementById('modal-demo').addEventListener('click', () => DSP_UI.openModal({
+        title: 'Import details',
+        body: '<div class="dsp-stack"><div class="dsp-alert warning">Two rows need a route assignment.</div><p class="dsp-muted">Review unmatched records before completing this import.</p></div>',
+        footer: '<button class="dsp-btn primary" type="button" onclick="this.closest(\'.dsp-modal-backdrop\').querySelector(\'.dsp-icon-btn\').click()">Got it</button>'
+      }));
+      document.querySelectorAll('.dsp-tab').forEach(tab => tab.addEventListener('click', () => {
+        document.querySelectorAll('.dsp-tab').forEach(item => { item.classList.toggle('active', item === tab); item.setAttribute('aria-selected', String(item === tab)); });
+      }));
     </script>
   </body>
 </html>
