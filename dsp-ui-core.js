@@ -1,5 +1,5 @@
 /* ============================================================
-   ONTH / DSP SHARED UI CORE  —  v2.1.0
+   ONTH / DSP SHARED UI CORE  —  v2.2.0
    ============================================================
    USAGE
    ─────
@@ -79,7 +79,7 @@
   window.DSP_UI_CORE_LOADED = true;
 
   window.DSP_UI = window.DSP_UI || {};
-  DSP_UI.version = "2.1.0";
+  DSP_UI.version = "2.2.0";
 
   /* ══════════════════════════════════════════════════════════
      DSP PROFILE
@@ -106,53 +106,53 @@
 
   DSP_UI.theme = {
     /* Brand / Accent */
-    accent:          "#c9ced6",
-    accent2:         "#929aa5",
-    accentDim:       "#838d99",
-    accentRgb:       "201, 206, 214",
-    interactive:     "#60a5fa",
-    interactiveRgb:  "96, 165, 250",
+    accent:          "#38d8ff",
+    accent2:         "#8aeaff",
+    accentDim:       "#1998b8",
+    accentRgb:       "56, 216, 255",
+    interactive:     "#5b8cff",
+    interactiveRgb:  "91, 140, 255",
 
     /* Page / Surfaces */
-    bg:              "#090d12",
-    surface:         "#111821",
-    surface2:        "#17212c",
-    surfaceRaised:   "#1d2935",
-    card:            "#101720",
+    bg:              "#070b11",
+    surface:         "#0c131d",
+    surface2:        "#111c2a",
+    surfaceRaised:   "#172638",
+    card:            "#0d1723",
 
     /* Text */
-    text:            "#f5f7f9",
-    textSoft:        "#d9dde3",
-    textMuted:       "#b2bac4",
-    textDim:         "#838d99",
-    textSecondary:   "#b2bac4",
+    text:            "#f7f9fc",
+    textSoft:        "#dce6f2",
+    textMuted:       "#92a2b5",
+    textDim:         "#64758a",
+    textSecondary:   "#aebdce",
 
     /* Borders / Shape */
-    border:          "rgba(210, 225, 240, .13)",
-    borderStrong:    "rgba(210, 225, 240, .25)",
-    borderSoft:      "rgba(210, 225, 240, .13)",
-    rowBorder:       "rgba(210, 225, 240, .13)",
-    rowBorderSoft:   "rgba(210, 225, 240, .09)",
-    radiusSm:        "6px",
-    radiusMd:        "8px",
-    radiusLg:        "12px",
+    border:          "rgba(183, 208, 235, .12)",
+    borderStrong:    "rgba(183, 208, 235, .22)",
+    borderSoft:      "rgba(183, 208, 235, .10)",
+    rowBorder:       "rgba(183, 208, 235, .12)",
+    rowBorderSoft:   "rgba(183, 208, 235, .075)",
+    radiusSm:        "8px",
+    radiusMd:        "12px",
+    radiusLg:        "18px",
 
     /* Shadows */
-    shadow:          "0 18px 44px rgba(0,0,0,.34)",
-    shadowCard:      "0 12px 32px rgba(0,0,0,.20)",
-    shadowHover:     "0 16px 38px rgba(0,0,0,.28)",
+    shadow:          "0 28px 72px rgba(0,0,0,.42)",
+    shadowCard:      "0 14px 40px rgba(0,0,0,.24)",
+    shadowHover:     "0 22px 54px rgba(0,0,0,.34)",
 
     /* Status */
-    success:         "#78dfb0",
-    successRgb:      "120, 223, 176",
-    warning:         "#f2c56d",
-    warningRgb:      "242, 197, 109",
-    danger:          "#ff8791",
-    dangerRgb:       "255, 135, 145",
+    success:         "#5ee0a0",
+    successRgb:      "94, 224, 160",
+    warning:         "#ffc45c",
+    warningRgb:      "255, 196, 92",
+    danger:          "#ff7185",
+    dangerRgb:       "255, 113, 133",
 
     /* Medal */
-    medalGold:       "#f2c56d",
-    medalSilver:     "#c9ced6",
+    medalGold:       "#f5c451",
+    medalSilver:     "#c8d3df",
     medalBronze:     "#d29a72",
 
     /* Fonts */
@@ -196,7 +196,7 @@
   --surface-raised:      ${t.surfaceRaised};
   --panel:               ${t.card};
   --card-surface:        ${t.card};
-  --card-soft:           rgba(16,23,32,.96);
+  --card-soft:           rgba(13,23,35,.94);
   --card-shine-top:      rgba(255,255,255,.04);
   --card-shine-bottom:   rgba(255,255,255,.015);
   --liquid-highlight:    rgba(255,255,255,.05);
@@ -243,10 +243,10 @@
   --table-number:        ${t.textMuted};
 
   /* Hero effects */
-  --hero-glow:           rgba(var(--interactive-rgb),.085);
-  --hero-glow-soft:      rgba(var(--interactive-rgb),.055);
-  --grid-line:           rgba(var(--interactive-rgb),.025);
-  --title-shadow:        0 16px 40px rgba(0,0,0,.35);
+  --hero-glow:           rgba(var(--interactive-rgb),.14);
+  --hero-glow-soft:      rgba(var(--accent-rgb),.10);
+  --grid-line:           rgba(183,208,235,.035);
+  --title-shadow:        0 20px 54px rgba(0,0,0,.46);
 
   /* Derived accent */
   --accent-bg:           rgba(var(--accent-rgb),.07);
@@ -273,8 +273,10 @@
 
   /* Page background */
   --page-bg:
-    radial-gradient(circle at 10% -12%, rgba(var(--interactive-rgb),.085), transparent 34rem),
-    radial-gradient(circle at 92% 4%, rgba(73,119,177,.055), transparent 32rem),
+    radial-gradient(circle at 8% -8%, rgba(var(--accent-rgb),.10), transparent 30rem),
+    radial-gradient(circle at 92% 2%, rgba(var(--interactive-rgb),.11), transparent 34rem),
+    linear-gradient(rgba(183,208,235,.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(183,208,235,.018) 1px, transparent 1px),
     var(--bg);
 
   /* ── Backward-compatible aliases ──────────────────────── */
@@ -343,6 +345,7 @@
 /* ── PAGE BACKGROUND ────────────────────────────────────────────────── */
 .dsp-page-bg {
   background: var(--page-bg);
+  background-size: auto, auto, 48px 48px, 48px 48px, auto;
   color: var(--text);
   min-height: 100vh;
   padding-bottom: env(safe-area-inset-bottom);
@@ -354,9 +357,9 @@
   position: relative;
   overflow: hidden;
   background:
-    linear-gradient(145deg, rgba(255,255,255,.028), transparent 44%),
-    rgba(16,23,32,.96);
-  border: 1px solid var(--border-main);
+    linear-gradient(145deg, rgba(255,255,255,.055), transparent 38%),
+    rgba(13,23,35,.90);
+  border: 1px solid var(--border-strong);
   box-shadow: var(--shadow-card);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
@@ -394,8 +397,9 @@
   align-items: center; justify-content: center;
   text-align: center;
   background:
-    linear-gradient(100deg, rgba(var(--interactive-rgb),.055), transparent 42%),
-    rgba(8,13,19,.96);
+    radial-gradient(circle at 18% 10%, rgba(var(--accent-rgb),.11), transparent 24rem),
+    radial-gradient(circle at 82% 15%, rgba(var(--interactive-rgb),.16), transparent 28rem),
+    linear-gradient(180deg, rgba(13,23,35,.96), rgba(7,11,17,.98));
   border-bottom: 1px solid var(--border-strong);
   box-shadow: var(--shadow-lg);
   overflow: hidden;
@@ -403,24 +407,28 @@
 .dsp-hero::before {
   content: ''; position: absolute; inset: 0; pointer-events: none;
   background:
-    radial-gradient(ellipse 80% 55% at 50% 0%, var(--hero-glow) 0%, transparent 68%);
+    linear-gradient(rgba(183,208,235,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(183,208,235,.03) 1px, transparent 1px),
+    radial-gradient(ellipse 75% 65% at 50% 0%, var(--hero-glow) 0%, transparent 70%);
+  background-size: 54px 54px, 54px 54px, auto;
+  mask-image: linear-gradient(to bottom, black, transparent 88%);
 }
 .dsp-hero::after {
   content: ''; position: absolute; left: 50%; bottom: 0;
   width: min(620px, 88vw); height: 2px;
   transform: translateX(-50%);
-  background: linear-gradient(90deg, transparent, var(--interactive), transparent);
-  box-shadow: 0 0 16px rgba(var(--interactive-rgb),.22);
+  background: linear-gradient(90deg, transparent, var(--accent), var(--interactive), transparent);
+  box-shadow: 0 0 24px rgba(var(--interactive-rgb),.30);
 }
 .dsp-hero-badge {
   position: relative; z-index: 1;
   display: inline-flex; align-items: center; gap: 8px;
   font-family: ${t.fontMono}; font-size: 10px;
   letter-spacing: .20em; text-transform: uppercase;
-  color: #b8d7ff; border: 1px solid var(--interactive-bd);
-  background: var(--interactive-soft);
+  color: var(--accent-2); border: 1px solid var(--accent-bd-strong);
+  background: var(--accent-bg-strong);
   padding: 7px 15px; border-radius: 999px;
-  box-shadow: 0 0 0 4px var(--accent-ring);
+  box-shadow: 0 0 0 5px var(--accent-ring), 0 10px 30px rgba(0,0,0,.24);
   margin-bottom: 20px;
   animation: dsp-fadeUp .6s ease both;
 }
@@ -435,8 +443,11 @@
 }
 .dsp-hero-title-accent {
   display: block;
-  color: var(--text-soft);
-  text-shadow: 0 0 22px var(--hero-glow-soft);
+  color: var(--accent);
+  background: linear-gradient(100deg, var(--accent), var(--accent-2) 52%, #d9f8ff);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 30px var(--hero-glow-soft);
 }
 .dsp-hero-name {
   position: relative; z-index: 1;
@@ -470,22 +481,22 @@
 .dsp-section-icon {
   width: 32px; height: 32px; flex-shrink: 0;
   display: flex; align-items: center; justify-content: center;
-  color: var(--interactive);
-  background: var(--interactive-soft);
-  border: 1px solid var(--interactive-bd);
+  color: var(--accent);
+  background: var(--accent-bg-strong);
+  border: 1px solid var(--accent-bd);
   border-radius: var(--radius-md);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.05);
 }
 .dsp-section-icon svg {
   width: 14px; height: 14px;
-  stroke: var(--interactive); fill: none;
+  stroke: var(--accent); fill: none;
   stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
 }
 .dsp-section-title-wrap { flex: 1; min-width: 0; }
 .dsp-section-eyebrow {
   font-family: ${t.fontMono}; font-size: 8.5px;
   letter-spacing: .25em; text-transform: uppercase;
-  color: color-mix(in srgb, var(--interactive) 42%, #cbd1d9); margin-bottom: 1px;
+  color: var(--accent); margin-bottom: 2px;
 }
 .dsp-section-title {
   font-family: ${t.fontDisplay};
@@ -514,7 +525,7 @@
 .dsp-card {
   position: relative;
   background:
-    linear-gradient(145deg, rgba(255,255,255,.028), transparent 44%),
+    linear-gradient(145deg, rgba(255,255,255,.045), transparent 38%),
     var(--panel);
   color: var(--text);
   border: 1px solid var(--border-main);
@@ -529,14 +540,16 @@
   content: ''; position: absolute; inset: 0; pointer-events: none;
   border-radius: inherit;
   background:
-    linear-gradient(120deg, rgba(255,255,255,.018), transparent 34%),
-    radial-gradient(circle at 92% 10%, rgba(var(--interactive-rgb),.035), transparent 30%);
+    linear-gradient(120deg, rgba(255,255,255,.025), transparent 34%),
+    radial-gradient(circle at 92% 10%, rgba(var(--interactive-rgb),.07), transparent 34%);
   opacity: 1;
 }
 .dsp-panel > *,
 .dsp-card > * { position: relative; z-index: 1; }
 .dsp-panel { padding: 14px; }
 .dsp-card  { padding: 16px 14px; overflow: hidden; }
+.dsp-card { transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
+.dsp-card:hover { transform: translateY(-2px); border-color: var(--border-strong); box-shadow: var(--shadow-hover); }
 
 .dsp-card-title {
   font-family: ${t.fontDisplay};
@@ -568,7 +581,7 @@
 .dsp-record-item {
   position: relative;
   background:
-    linear-gradient(145deg, rgba(255,255,255,.028), transparent 44%),
+    linear-gradient(145deg, rgba(255,255,255,.045), transparent 38%),
     var(--panel);
   border: 1px solid var(--border-main);
   border-radius: var(--radius-lg);
@@ -582,13 +595,13 @@
   content: ''; position: absolute; inset: 0 0 auto;
   height: 2px;
   border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-  background: linear-gradient(90deg, var(--interactive), transparent);
-  opacity: .72;
+  background: linear-gradient(90deg, var(--accent), var(--interactive) 58%, transparent);
+  opacity: .90;
 }
 .dsp-record-item:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-hover);
-  border-color: var(--interactive-bd);
+  border-color: var(--accent-bd);
 }
 .dsp-record-label {
   font-family: ${t.fontMono}; font-size: 8.5px;
@@ -678,7 +691,7 @@
 /* ── METRIC LIST ────────────────────────────────────────────────────── */
 .dsp-metric-list {
   background:
-    linear-gradient(145deg, rgba(255,255,255,.028), transparent 44%),
+    linear-gradient(145deg, rgba(255,255,255,.045), transparent 38%),
     var(--panel);
   border: 1px solid var(--border-main);
   border-radius: var(--radius-lg);
@@ -765,7 +778,7 @@
   scrollbar-width: thin; scrollbar-color: var(--border-main) transparent;
   border: 1px solid var(--border-main);
   border-radius: var(--radius-md);
-  background: #0f1216;
+  background: rgba(5,10,16,.72);
 }
 .dsp-log::-webkit-scrollbar       { width: 4px; }
 .dsp-log::-webkit-scrollbar-track { background: transparent; }
@@ -799,7 +812,7 @@
   min-height: 34px; padding: 8px 13px;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-md);
-  background: #1a1e24;
+  background: linear-gradient(180deg, rgba(255,255,255,.035), transparent), var(--surface-2);
   color: var(--text-soft);
   font-family: ${t.fontMono}; font-size: 11px; font-weight: 700;
   letter-spacing: .08em; text-transform: uppercase;
@@ -810,8 +823,8 @@
 .dsp-btn:hover:not(:disabled)   { transform: translateY(-1px); border-color: var(--interactive-bd); background: var(--interactive-soft); color: var(--text); box-shadow: 0 10px 24px rgba(0,0,0,.30); }
 .dsp-btn:active:not(:disabled)  { transform: translateY(0); }
 .dsp-btn:disabled               { opacity: .42; cursor: not-allowed; background: #171a1f; color: #777f89; }
-.dsp-btn.primary { background: color-mix(in srgb, var(--interactive) 24%, #1b1f25); color: #fff; border-color: color-mix(in srgb, var(--interactive) 68%, #d8dce2); }
-.dsp-btn.primary:hover:not(:disabled) { background: color-mix(in srgb, var(--interactive) 34%, #20252c); border-color: color-mix(in srgb, var(--interactive) 82%, #eef1f4); }
+.dsp-btn.primary { background: linear-gradient(135deg, #337fd7, var(--interactive)); color: #07111d; border-color: #7ebcff; box-shadow: 0 8px 24px rgba(var(--interactive-rgb),.20), inset 0 1px 0 rgba(255,255,255,.25); }
+.dsp-btn.primary:hover:not(:disabled) { background: linear-gradient(135deg, #4291e8, #73b6ff); border-color: #a8d2ff; box-shadow: 0 12px 30px rgba(var(--interactive-rgb),.28); }
 .dsp-btn.danger  { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-bd); }
 .dsp-btn.success { background: var(--success-bg); color: var(--success); border-color: var(--success-bd); }
 .dsp-btn:focus-visible { outline: none; box-shadow: var(--interactive-focus); }
@@ -821,7 +834,7 @@
 .dsp-select,
 .dsp-textarea {
   width: 100%;
-  background: #0f1216;
+  background: rgba(5,10,16,.72);
   color: var(--text);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-md);
@@ -840,7 +853,7 @@
 .dsp-select:focus,
 .dsp-textarea:focus {
   border-color: var(--interactive);
-  background: #11151a;
+  background: var(--surface);
   box-shadow: var(--interactive-focus);
 }
 
@@ -858,7 +871,7 @@
 /* ── TABLE ──────────────────────────────────────────────────────────── */
 .dsp-table {
   width: 100%; border-collapse: collapse;
-  background: #12151a;
+  background: var(--panel);
   border: 1px solid var(--border-main);
   border-radius: var(--radius-md);
   overflow: hidden;
@@ -871,7 +884,7 @@
   text-align: left;
 }
 .dsp-table th {
-  background: #1a2028 linear-gradient(180deg, rgba(190,200,212,.045), #1a2028);
+  background: var(--surface-2) linear-gradient(180deg, rgba(255,255,255,.045), var(--surface-2));
   color: #b7bec7; font-family: ${t.fontMono};
   font-size: 10px; letter-spacing: .12em; text-transform: uppercase;
   font-weight: 500;
@@ -896,7 +909,7 @@
   position: fixed; right: 16px; bottom: 16px;
   z-index: 999999; max-width: 360px;
   background:
-    linear-gradient(145deg, rgba(255,255,255,.028), transparent 44%),
+    linear-gradient(145deg, rgba(255,255,255,.05), transparent 38%),
     var(--panel);
   color: var(--text);
   border: 1px solid var(--border-main);
@@ -918,14 +931,14 @@
   border-top: 1px solid var(--border-main);
   padding: 28px 16px; text-align: center;
   color: var(--text-muted); font-size: 12px;
-  background: var(--bg);
+  background: linear-gradient(180deg, var(--bg), #05080d);
 }
 .dsp-footer-logo {
   font-family: ${t.fontDisplay};
   font-size: 22px; letter-spacing: .06em;
   color: var(--text); margin-bottom: 4px;
 }
-.dsp-footer-logo span { color: var(--text-soft); }
+.dsp-footer-logo span { color: var(--accent); }
 .dsp-footer-internal {
   margin-top: 10px; font-family: ${t.fontMono};
   font-size: 9px; letter-spacing: .14em; color: var(--text-dim);
